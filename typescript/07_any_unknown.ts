@@ -5,6 +5,29 @@ lecturaSensor = null;
 
 let lecturaSensor2: any = "8500";
 lecturaSensor2 = 8500;
-let recargaEnergia: number = 1500Ç;
+let recargaEnergia: number = 1500;
 const energiaTotal = lecturaSensor2 + recargaEnergia;
-console.log(`Energia total: $(energiaTotal)`); //Energia total:1000
+console.log(`Energia total: ${energiaTotal}`); //Energia total:1000
+lecturaSensor2 = 8500;
+const energiaTotal2 = lecturaSensor2 + recargaEnergia;
+console.log(`Energia total: ${energiaTotal2}`); 
+
+const lecturaSensor3: unknown = "8500";
+if (typeof lecturaSensor3 === "string") {
+    const energiaTotal3 = parseInt(lecturaSensor3) + recargaEnergia;
+    console.log(`Energia total: ${energiaTotal3}`);
+} else {
+    console.log("La lectura del sensor no es un string válido.");
+}
+
+function emergenciaReactor(mensaje: string): never {
+    throw new Error(mensaje);
+}
+
+const temperatura: number = 1200;
+const limiteCritico: number = 1000;
+if(temperatura > limiteCritico){
+    emergenciaReactor("Alerta! LA temperatura del reactor ha superado el limite critico");
+}
+
+console.log("El sistema de monitoreo del reactor esta fucnionando correctamente");

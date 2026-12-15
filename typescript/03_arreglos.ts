@@ -1,88 +1,54 @@
-const numeros:number[] = [1,2,3,4,5];
-console.log("Arreglo de números:", numeros);
+type coordenadas = [number, number];
 
-const nombres: Array<string> = ["Juan", "María", "Pedro"];
-console.log("Arreglo de nombres:", nombres);
+const punto: coordenadas = [10, 20];
+console.log('Coordenadas del punto:', punto);
 
-const booleanos:boolean[] = [true, false, true];
-console.log("Arreglo de booleanos:", booleanos);
+const otraCoordenada: coordenadas = [30, 40];
+console.log('Otra coordenada:', otraCoordenada);
 
-//acediendo a un elemento del arreglo
-console.log("Primer número del arreglo:", numeros[0]);
-console.log("Segundo nombre del arreglo:", nombres[1]);
-console.log("Primer valor booleano del arreglo:", booleanos[0]);
+//accediendo a los elementos de la tupla
+console.log("X:", punto[0]);
+console.log("Y:", punto[1]);
 
-//modificando un elemento del arreglo
-numeros[2] = 10;
-console.log("Arreglo de números modificado:", numeros);
+//modificando los elementos de la tupla
+punto[0] = 15;
+punto[1] = 25;
+console.log('Coordenadas del punto modificadas:', punto);
 
-//incluir un nuevo elemento al arreglo
-nombres.push("Ana");
-console.log("Arreglo de nombres modificado:", nombres);
+//LONGITUD DE LA TUPLA
+console.log("Longitud de la tupla:", punto.length);
 
-//eliminar un elemento del arreglo
-booleanos.pop();
-console.log("Arreglo de booleanos modificado:", booleanos);
+//TUPLAS CON TIPOS DIFERENTES
+type RGB = [number, number, number];
+const color: RGB = [255, 0, 0];
+console.log('Color RGB:', color);
 
-//longitud del arreglo
-console.log("Longitud del arreglo de números:", numeros.length);
-console.log("Longitud del arreglo de nombres:", nombres.length);
-console.log("Longitud del arreglo de booleanos:", booleanos.length);
+//accediendo a los elemtos de la tupla
+console.log("Rojo:", color[0]);
+console.log("Verde:", color[1]);
+console.log("Azul:", color[2]);
 
-type producto = {
-    id: number;
-    nombre: string;
-    precio: number;
-    disponible: boolean;
-};
+const a: [string, number] = ["edad", 30];
+console.log('Tupla a:', a);
 
-const producto1:producto = {
-    id: 1,
-    nombre: "Laptop",
-    precio: 1000,
-    disponible: true
-};
-console.log("Producto 1:", producto1);
+//accediendo a los elementos de la tupla
+console.log("Etiqueta:", a[0]);
+console.log("Valor:", a[1]);
 
-const producto2:producto = {
-    id: 2,
-    nombre: "Mouse",
-    precio: 50,
-    disponible: false
-};
-console.log("Producto 2:", producto2);
+//modificando los elementos de la tupla
+a[0] = "altura";
+a[1] = 180;
+console.log('Tupla a modificada:', a);
 
-const producto3:producto = {
-    id: 3,
-    nombre: "Teclado",
-    precio: 100,
-    disponible: true
-};
-console.log("Producto 3:", producto3);
+const numeroA: number =10;
+const numeroB: number =20;
 
-const productos:producto[] = [producto1, producto2, producto3];
-console.log("Arreglo de productos:", productos);
+const divisionResultado: [number,string] = numeroB ===0
+      ? [0, "Error: División por cero"] 
+      : [numeroA / numeroB, "exitoso"];
 
-const catalogo:producto[] = [
-    { id: 1, nombre: "Laptop", precio: 1000, disponible: true },
-    { id: 2, nombre: "Mouse", precio: 50, disponible: false },
-    { id: 3, nombre: "Teclado", precio: 100, disponible: true }
-];
-console.log("Catálogo de productos:", catalogo); 
-
-if (catalogo.length > 0) {
-    console.log("primer prodcuto del catalogo:", catalogo[0]);
-    console.log("nombre del segundo producto:", catalogo[1].nombre);
-    console.log("precio del tercer producto:", catalogo[2].precio);
-} else {
-    console.log("El catálogo de productos está vacío.");
-}
-
-
-//filtrando productos disponibles
-const productosDisponibles = productos.filter(producto => producto.disponible);
-console.log("Productos disponibles:", productosDisponibles);
-
-//mapeando los nombres de los productos
-const nombresProductos = productos.map(producto => producto.nombre);
-console.log("Nombres de los productos:", nombresProductos);
+const [resultado, estado] = divisionResultado;
+if (estado === "exitoso") {
+    console.log("Resultado de la división:",resultado);
+} 
+console.log("resultado de la división:", resultado, "Estado:", estado);
