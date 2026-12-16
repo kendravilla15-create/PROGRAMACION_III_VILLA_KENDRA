@@ -63,7 +63,7 @@ createRegistroAlumnos (): any {
       edad: data.edad,
      };
   }
-     borrarPerfil(id:string): any {
+  borrarPerfil(id:string): any {
      return{
       mensaje: "Registro Eliminado Satisfactoriamente",
       id:id,
@@ -72,5 +72,6 @@ createRegistroAlumnos (): any {
       edad:70,
      };
   }
+
 
 }
